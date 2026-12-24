@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TimeCapsule AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<aside>
+<div class="brand"><span class="logo">◷</span><div>TimeCapsule<small>PERSONAL SPACE</small></div></div>
+<nav aria-label="Main navigation">
+<button class="nav active" data-view="dashboard">◈ <span>Dashboard</span></button>
+<button class="nav" data-view="goals">◎ <span>Goals</span></button>
+<button class="nav" data-view="journal">▤ <span>Journal</span></button>
+<button class="nav" data-view="letters">✉ <span>Future letters</span></button>
+</nav>
+<div class="aside-bottom"><span class="status-dot"></span> Stored on this device</div>
+</aside>
+<main>
+<header><div class="eyebrow">YOUR PERSONAL WORKSPACE</div><button id="theme" class="quiet" aria-label="Toggle color theme">◐ Theme</button></header>
+<section id="dashboard" class="view">
+<div class="hero"><div><div class="eyebrow light">A SPACE TO GROW</div><h1>Your time capsule</h1><p>Capture today. Build toward tomorrow.</p><button id="quickEntry" class="primary">＋ New journal entry</button></div><div class="orbit" aria-hidden="true"><span>◷</span></div></div>
+<div class="stats"><article><small>ACTIVE GOALS</small><strong id="statGoals">0</strong></article><article><small>JOURNAL ENTRIES</small><strong id="statEntries">0</strong></article><article><small>LETTERS WAITING</small><strong id="statLetters">0</strong></article></div>
+<div class="panel"><div class="section-head"><h2>Weekly reflection</h2><button id="refresh" class="quiet">↻ Refresh</button></div><p class="muted">A local summary of your recent activity.</p><div id="reflection" class="reflection"></div></div>
+<div class="panel"><div class="section-head"><h2>Goal progress</h2><button class="quiet" data-jump="goals">View goals →</button></div><div id="progress"></div></div>
+</section>
+<section id="goals" class="view" hidden><div class="page-title"><div class="eyebrow">PLAN</div><h1>Goals</h1><p>Set a target and update your progress.</p></div>
+<form id="goalForm" class="panel"><label>Goal title<input name="title" required maxlength="100" placeholder="Learn JavaScript"></label><label>Progress (%)<input name="progress" type="number" min="0" max="100" value="0" required></label><button class="primary">Add goal</button></form><div id="goalList"></div></section>
+<section id="journal" class="view" hidden><div class="page-title"><div class="eyebrow">REFLECT</div><h1>Journal</h1><p>Keep a record of your thoughts and milestones.</p></div>
+<form id="entryForm" class="panel"><label>Title<input name="title" required maxlength="100" placeholder="Today's milestone"></label><label>Entry<textarea name="body" required maxlength="5000" rows="5" placeholder="What did you learn today?"></textarea></label><button class="primary">Save entry</button></form><div id="entryList"></div></section>
+<section id="letters" class="view" hidden><div class="page-title"><div class="eyebrow">LOOK AHEAD</div><h1>Future letters</h1><p>Write a message to open on a chosen date.</p></div>
+<form id="letterForm" class="panel"><label>Letter title<input name="title" required maxlength="100" placeholder="To my future self"></label><label>Open on<input name="date" type="date" required></label><label>Message<textarea name="body" required maxlength="5000" rows="4"></textarea></label><button class="primary">Seal letter</button></form><div id="letterList"></div></section>
+<div id="notice" role="status" aria-live="polite"></div>
+</main></div>
+<script src="app.js"></script>
+</body></html>
